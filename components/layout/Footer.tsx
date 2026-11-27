@@ -34,7 +34,19 @@ export function Footer({ settings, footerPhotoSrc }: FooterProps) {
   if (isContactPage) {
     return (
       <footer className="bg-[#0A0A0A] border-t border-white/10 px-6 md:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--fg-dim)] font-sans">
-        <p>© {new Date().getFullYear()} {siteConfig.brandName} • {siteConfig.descriptor}</p>
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+          <p>© {new Date().getFullYear()} {siteConfig.brandName} • {siteConfig.descriptor}</p>
+          <span>•</span>
+          <p>
+            Made by Yemuel -{" "}
+            <a
+              href="tel:+2349064982841"
+              className="hover:text-[#F6F2E6] transition-colors font-mono underline decoration-white/20 underline-offset-4"
+            >
+              09064982841
+            </a>
+          </p>
+        </div>
         <div className="flex items-center gap-6">
           <p>{siteConfig.city}, {siteConfig.country}</p>
           <Link href="/privacy" className="hover:text-[#F6F2E6] transition-colors">
@@ -171,7 +183,19 @@ export function Footer({ settings, footerPhotoSrc }: FooterProps) {
 
           {/* Legal line */}
           <div className="pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-[var(--fg-dim)] font-sans">
-            <p>© {new Date().getFullYear()} {siteConfig.brandName}</p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p>© {new Date().getFullYear()} {siteConfig.brandName}</p>
+              <span>•</span>
+              <p>
+                Made by Yemuel -{" "}
+                <a
+                  href="tel:+2349064982841"
+                  className="hover:text-[#F6F2E6] transition-colors font-mono underline decoration-white/20 underline-offset-4"
+                >
+                  09064982841
+                </a>
+              </p>
+            </div>
             <div className="flex gap-3 sm:gap-4 flex-wrap">
               <Link href="/privacy" className="hover:text-[#F6F2E6] transition-colors">
                 Privacy Policy
