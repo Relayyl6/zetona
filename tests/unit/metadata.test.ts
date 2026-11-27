@@ -35,8 +35,9 @@ describe("Metadata & Link Preview configuration", () => {
     expect(root.openGraph?.description).toBe(siteConfig.defaultDescription);
     expect((root.twitter as any)?.card).toBe("summary_large_image");
     expect(root.twitter?.title).toBe(siteConfig.defaultTitle);
-    expect((root.openGraph?.images as any)?.[0]?.url).toBe("/opengraph-image");
-    expect((root.twitter?.images as any)?.[0]?.url).toBe("/twitter-image");
+    expect((root.openGraph?.images as any)?.[0]?.url).toBe("/og.jpg");
+    expect((root.openGraph?.images as any)?.[0]?.type).toBe("image/jpeg");
+    expect((root.twitter?.images as any)?.[0]?.url).toBe("/og.jpg");
     expect(root.manifest).toBe("/manifest.webmanifest");
   });
 
@@ -47,15 +48,15 @@ describe("Metadata & Link Preview configuration", () => {
       path: "/",
       absoluteTitle: true,
     });
-    expect((homeMeta.openGraph?.images as any)?.[0]?.url).toBe("/opengraph-image");
-    expect((homeMeta.twitter?.images as any)?.[0]?.url).toBe("/twitter-image");
+    expect((homeMeta.openGraph?.images as any)?.[0]?.url).toBe("/og.jpg");
+    expect((homeMeta.twitter?.images as any)?.[0]?.url).toBe("/og.jpg");
 
     const meta = buildPageMetadata({
       title: "Portraits",
       ogTitle: "Portraits — Zetona_E Photography",
       description: "Intimate studio and environmental portraiture in Benin City.",
       path: "/work/portraits",
-      includeDefaultImages: false,
+      ogImagePath: "/work/portraits/og.jpg",
     });
 
     expect(meta.alternates?.canonical).toBe("/work/portraits");
@@ -64,7 +65,7 @@ describe("Metadata & Link Preview configuration", () => {
     expect(meta.openGraph?.locale).toBe("en_NG");
     expect(meta.openGraph?.url).toBe(`${siteConfig.siteUrl}/work/portraits`);
     expect(meta.openGraph?.title).toBe("Portraits — Zetona_E Photography");
-    expect(meta.openGraph?.images).toBeUndefined();
+    expect((meta.openGraph?.images as any)?.[0]?.url).toBe("/work/portraits/og.jpg");
     expect((meta.twitter as any)?.card).toBe("summary_large_image");
     expect(meta.twitter?.title).toBe("Portraits — Zetona_E Photography");
   });
@@ -90,6 +91,6 @@ describe("Metadata & Link Preview configuration", () => {
       instagramUrl: "https://instagram.com/zetona_e",
     });
     expect(jsonLd.sameAs).toEqual(["https://instagram.com/zetona_e"]);
-    expect(jsonLd.image).toBe(`${siteConfig.siteUrl}/opengraph-image`);
+    expect(jsonLd.image).toBe(`${siteConfig.siteUrl}/og.jpg`);
   });
 });

@@ -29,25 +29,35 @@ export function buildAbsoluteUrl(path = "/"): string {
   return cleanPath === "/" ? siteConfig.siteUrl : `${siteConfig.siteUrl}${cleanPath}`;
 }
 
-export const defaultShareImages = {
-  openGraph: [
-    {
-      url: "/opengraph-image",
-      width: 1200,
-      height: 630,
-      alt: `${siteConfig.brandName} — ${siteConfig.descriptor} in ${siteConfig.city}, ${siteConfig.country}`,
-      type: "image/png",
-    },
-  ],
-  twitter: [
-    {
-      url: "/twitter-image",
-      width: 1200,
-      height: 630,
-      alt: `${siteConfig.brandName} — ${siteConfig.descriptor} in ${siteConfig.city}, ${siteConfig.country}`,
-    },
-  ],
-};
+export function buildShareImages(imagePath = "/og.jpg", altText?: string) {
+  const alt =
+    altText ||
+    `${siteConfig.brandName} — ${siteConfig.descriptor} in ${siteConfig.city}, ${siteConfig.country}`;
+  const absolute = buildAbsoluteUrl(imagePath);
+
+  return {
+    openGraph: [
+      {
+        url: imagePath,
+        secureUrl: absolute,
+        width: 1200,
+        height: 630,
+        alt,
+        type: "image/jpeg",
+      },
+    ],
+    twitter: [
+      {
+        url: imagePath,
+        width: 1200,
+        height: 630,
+        alt,
+      },
+    ],
+  };
+}
+
+export const defaultShareImages = buildShareImages("/og.jpg");
 
 /**
  * Root metadata used in app/layout.tsx.
@@ -110,11 +120,13 @@ interface PageMetadataOptions {
   ogTitle?: string;
   description: string;
   path?: string;
+  /** Optional custom Open Graph image path (defaults to /og.jpg) */
+  ogImagePath?: string;
   /** Use exact title without appending "| Zetona_E" template */
   absoluteTitle?: boolean;
   /** Prevent search engine indexing on utility routes */
   noIndex?: boolean;
-  /** Attach default /opengraph-image and /twitter-image (disable on routes that have their own segment image file) */
+  /** Attach share images (defaults to true) */
   includeDefaultImages?: boolean;
 }
 
@@ -127,6 +139,7 @@ export function buildPageMetadata({
   ogTitle,
   description,
   path = "/",
+  ogImagePath = "/og.jpg",
   absoluteTitle = false,
   noIndex = false,
   includeDefaultImages = true,
@@ -138,6 +151,7 @@ export function buildPageMetadata({
       ? title
       : `${title} | ${siteConfig.brandName}`);
   const url = buildAbsoluteUrl(path);
+  const shareImages = buildShareImages(ogImagePath, fullShareTitle);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -152,13 +166,13 @@ export function buildPageMetadata({
       url,
       title: fullShareTitle,
       description: cleanDescription,
-      ...(includeDefaultImages ? { images: defaultShareImages.openGraph } : {}),
+      ...(includeDefaultImages ? { images: shareImages.openGraph } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullShareTitle,
       description: cleanDescription,
-      ...(includeDefaultImages ? { images: defaultShareImages.twitter } : {}),
+      ...(includeDefaultImages ? { images: shareImages.twitter } : {}),
     },
     ...(noIndex
       ? {

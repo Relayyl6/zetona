@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       collection.description ||
       `${collection.title} portraits by ${siteConfig.brandName}, studio and portrait photographer in ${siteConfig.city}, ${siteConfig.country}.`,
     path: `/work/${collection.slug}`,
-    includeDefaultImages: false,
+    ogImagePath: `/work/${collection.slug}/og.jpg`,
   });
 }
 

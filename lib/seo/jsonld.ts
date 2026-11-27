@@ -24,7 +24,7 @@ export function buildLocalBusinessJsonLd(socials?: {
     name: siteConfig.brandName,
     description: siteConfig.defaultDescription,
     url: siteConfig.siteUrl,
-    image: `${siteConfig.siteUrl}/opengraph-image`,
+    image: `${siteConfig.siteUrl}/og.jpg`,
     email: siteConfig.email,
     telephone: siteConfig.phoneE164,
     address: {
