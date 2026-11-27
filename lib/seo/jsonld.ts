@@ -5,18 +5,24 @@ import { siteConfig } from "@/lib/site-config";
  * Source: docs/SEO.md §3
  */
 
-export function buildLocalBusinessJsonLd() {
-  const sameAs: string[] = [];
-  if (siteConfig.socials.instagram) sameAs.push(siteConfig.socials.instagram);
-  if (siteConfig.socials.facebook) sameAs.push(siteConfig.socials.facebook);
-  if (siteConfig.socials.tiktok) sameAs.push(siteConfig.socials.tiktok);
-  if (siteConfig.socials.x) sameAs.push(siteConfig.socials.x);
+export function buildLocalBusinessJsonLd(socials?: {
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  tiktokUrl?: string | null;
+  xUrl?: string | null;
+}) {
+  const sameAs = [
+    socials?.instagramUrl || siteConfig.socials.instagram,
+    socials?.facebookUrl || siteConfig.socials.facebook,
+    socials?.tiktokUrl || siteConfig.socials.tiktok,
+    socials?.xUrl || siteConfig.socials.x,
+  ].filter((url): url is string => Boolean(url));
 
   return {
     "@context": "https://schema.org",
     "@type": ["ProfessionalService", "Photographer"],
     name: siteConfig.brandName,
-    description: "Studio and portrait photographer in Benin City, Nigeria.",
+    description: siteConfig.defaultDescription,
     url: siteConfig.siteUrl,
     image: `${siteConfig.siteUrl}/opengraph-image`,
     email: siteConfig.email,
@@ -26,7 +32,7 @@ export function buildLocalBusinessJsonLd() {
       addressLocality: siteConfig.city,
       addressCountry: "NG",
     },
-    areaServed: siteConfig.city,
+    areaServed: [siteConfig.city, "Nigeria", "Worldwide"],
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }

@@ -1,12 +1,15 @@
 import { getSiteSettings, getAllPhotos } from "@/lib/db/data-store";
 import { ContactClient } from "@/components/contact/ContactClient";
 import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: `Contact | ${siteConfig.brandName} Studio & Portrait Photography`,
-  description: "Book a portrait or studio session with Zetona_E in Benin City, Nigeria. Studio and on-location photography.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact & Booking",
+  ogTitle: `Book a Session with ${siteConfig.brandName} | Studio & Portrait Photography`,
+  description: `Book a portrait, studio, or editorial session with ${siteConfig.brandName} in ${siteConfig.city}, ${siteConfig.country}. Direct enquiries via form, email, or WhatsApp.`,
+  path: "/contact",
+});
 
 export const dynamic = "force-dynamic";
 

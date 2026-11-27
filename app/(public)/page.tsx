@@ -9,20 +9,27 @@ import { mockPhotos, mockCollections } from "@/lib/db/queries";
 import { getSiteSettings, getAllPhotos, getAllCollections, getAllTestimonials } from "@/lib/db/data-store";
 import { siteConfig } from "@/lib/site-config";
 import { buildLocalBusinessJsonLd } from "@/lib/seo/jsonld";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: `${siteConfig.brandName} | Studio & Portrait Photographer in Benin City`,
-  description:
-    "Studio and portrait photography by Zetona_E, based in Benin City, Nigeria. Beautiful moments of beautiful people.",
-  openGraph: {
-    title: `${siteConfig.brandName} | Studio & Portrait Photographer`,
-    description: "Beautiful moments of beautiful people. Portfolio of Zetona_E, Benin City.",
-    url: siteConfig.siteUrl,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings().catch(() => null);
+  const firstParagraph = settings?.bio?.split("\n\n")[0]?.trim();
+  const description =
+    firstParagraph && firstParagraph.length >= 60 && firstParagraph.length <= 165
+      ? firstParagraph
+      : siteConfig.defaultDescription;
+
+  return buildPageMetadata({
+    title: siteConfig.defaultTitle,
+    ogTitle: siteConfig.defaultTitle,
+    description,
+    path: "/",
+    absoluteTitle: true,
+  });
+}
 
 export const dynamic = "force-dynamic";
 
@@ -77,7 +84,7 @@ export default async function HomePage() {
     ? settings.homeFilmstripPhotoIds.map((id) => allPublishedPhotos.find((p) => p.id === id)).filter(Boolean) as typeof photos
     : effectiveHeroPhotos;
 
-  const jsonLd = buildLocalBusinessJsonLd();
+  const jsonLd = buildLocalBusinessJsonLd(settings);
 
   return (
     <>

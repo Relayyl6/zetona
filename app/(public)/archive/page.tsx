@@ -2,16 +2,19 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getAllPhotos } from "@/lib/db/data-store";
 import { mockPhotos } from "@/lib/db/queries";
 import { getOptimizedSrc } from "@/lib/storage/image-url";
+import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import Image from "next/image";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Archive",
-  description:
-    "Complete archive of published photographs by Zetona_E — portraits, studio sessions, and editorial work.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Photo Archive",
+  ogTitle: `Photo Archive — ${siteConfig.brandName} Portfolio`,
+  description: `Complete visual archive of published photographs by ${siteConfig.brandName} — studio portraits, editorial campaigns, and natural-light sessions in ${siteConfig.city}.`,
+  path: "/archive",
+});
 
 export default async function ArchivePage() {
   const photosData = await getAllPhotos();

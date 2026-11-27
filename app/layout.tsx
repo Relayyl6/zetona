@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Providers } from "./providers";
-import { siteConfig } from "@/lib/site-config";
+import { buildRootMetadata } from "@/lib/seo/metadata";
 
 export const viewport: Viewport = {
   themeColor: "#0A0A0A",
@@ -10,28 +10,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    template: `%s | ${siteConfig.brandName}`,
-    default: `${siteConfig.brandName} | Studio & Portrait Photographer in Benin City`,
-  },
-  description:
-    "Studio and portrait photography by Zetona_E, based in Benin City, Nigeria. Beautiful moments of beautiful people.",
-  openGraph: {
-    type: "website",
-    siteName: siteConfig.brandName,
-    locale: "en_NG",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  manifest: "/manifest.webmanifest",
-};
+export const metadata: Metadata = buildRootMetadata();
 
 export default function RootLayout({
   children,

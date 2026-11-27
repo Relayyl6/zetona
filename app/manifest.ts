@@ -3,22 +3,22 @@ import { siteConfig } from "@/lib/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.brandName} — Studio & Portrait Photographer`,
+    name: `${siteConfig.brandName} — ${siteConfig.descriptor}`,
     short_name: siteConfig.brandName,
-    description: "Studio and portrait photography based in Benin City, Nigeria.",
+    description: siteConfig.defaultDescription,
     start_url: "/",
     display: "standalone",
     background_color: "#0A0A0A",
     theme_color: "#0A0A0A",
     icons: [
       {
-        src: "/icon.png",
-        sizes: "192x192",
+        src: "/icon",
+        sizes: "32x32",
         type: "image/png",
       },
       {
-        src: "/icon-512.png",
-        sizes: "512x512",
+        src: "/apple-icon",
+        sizes: "180x180",
         type: "image/png",
       },
     ],

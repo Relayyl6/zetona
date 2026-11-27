@@ -7,11 +7,21 @@ import { getOptimizedSrc } from "@/lib/storage/image-url";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `${siteConfig.brandName} — Studio and portrait photographer based in Benin City, Nigeria.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings().catch(() => null);
+  const bioLead = settings?.bio?.split("\n\n")[0]?.trim();
+
+  return buildPageMetadata({
+    title: "About",
+    ogTitle: `About ${siteConfig.brandName} — Studio & Portrait Photographer`,
+    description:
+      bioLead ||
+      `Meet ${siteConfig.brandName}, a studio and portrait photographer based in ${siteConfig.city}, ${siteConfig.country}. Capturing authentic character, presence, and fine art portraiture.`,
+    path: "/about",
+  });
+}
 
 export const dynamic = "force-dynamic";
 

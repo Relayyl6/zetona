@@ -1,9 +1,14 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { mockCollections } from "@/lib/db/queries";
+import { getAllCollections } from "@/lib/db/data-store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.siteUrl;
+  const collectionsData = await getAllCollections().catch(() => []);
+  const collections = collectionsData.length > 0 ? collectionsData : mockCollections;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -44,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const collectionRoutes: MetadataRoute.Sitemap = mockCollections.map((col) => ({
+  const collectionRoutes: MetadataRoute.Sitemap = collections.map((col) => ({
     url: `${baseUrl}/work/${col.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

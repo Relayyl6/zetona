@@ -3,17 +3,27 @@ import { getAllCollections, getAllPhotos } from "@/lib/db/data-store";
 import { mockCollections, mockPhotos } from "@/lib/db/queries";
 import { siteConfig } from "@/lib/site-config";
 import { getOptimizedSrc } from "@/lib/storage/image-url";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "A selection of portrait and studio sessions by Zetona_E, photographer in Benin City.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const collections = await getAllCollections().catch(() => []);
+  const names = (collections.length > 0 ? collections : mockCollections)
+    .map((c) => c.title)
+    .slice(0, 4)
+    .join(", ");
+
+  return buildPageMetadata({
+    title: "Selected Work & Collections",
+    ogTitle: `Selected Work — ${siteConfig.brandName} Photography`,
+    description: `Explore curated photography collections (${names}) by ${siteConfig.brandName}, studio and portrait photographer in ${siteConfig.city}, ${siteConfig.country}.`,
+    path: "/work",
+  });
+}
 
 export default async function WorkPage() {
   const [collectionsData, photosData] = await Promise.all([

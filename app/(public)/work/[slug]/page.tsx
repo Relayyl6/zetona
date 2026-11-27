@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { buildCollectionJsonLd } from "@/lib/seo/jsonld";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getOptimizedSrc } from "@/lib/storage/image-url";
 
 export const dynamic = "force-dynamic";
@@ -17,15 +18,21 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const collections = await getAllCollections();
-  const collection = collections.find((c) => c.slug === slug) || mockCollections.find((c) => c.slug === slug);
+  const collections = await getAllCollections().catch(() => []);
+  const collection =
+    collections.find((c) => c.slug === slug) ||
+    mockCollections.find((c) => c.slug === slug);
   if (!collection) return {};
-  return {
+
+  return buildPageMetadata({
     title: `${collection.title} Portraits`,
+    ogTitle: `${collection.title} — ${siteConfig.brandName} Photography`,
     description:
       collection.description ||
-      `${collection.title} portraits by ${siteConfig.brandName}, studio and portrait photographer in Benin City.`,
-  };
+      `${collection.title} portraits by ${siteConfig.brandName}, studio and portrait photographer in ${siteConfig.city}, ${siteConfig.country}.`,
+    path: `/work/${collection.slug}`,
+    includeDefaultImages: false,
+  });
 }
 
 export default async function CollectionPage({ params }: PageProps) {
